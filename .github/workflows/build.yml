@@ -11,7 +11,7 @@ jobs:
         with: { gradle-version: "8.9" }
       - name: Unzip and build
         run: |
-          unzip -q animefit-android-src.zip -d src
+          unzip -q anime_fit_project.zip.zip -d src
           settings=$(find src -name 'settings.gradle*' | awk '{print length, $0}' | sort -n | head -n 1 | cut -d' ' -f2-)
           cd "$(dirname "$settings")"
           if [ -f gradlew ]; then chmod +x gradlew && ./gradlew assembleDebug; else gradle assembleDebug; fi
